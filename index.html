@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biodata Diri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Oxanium:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c1117; --panel:#131b25; --panel2:#1a2431; --line:#273445;
+  --txt:#dbe4ee; --dim:#8696a8; --t:#e8a437; --ct:#6f9fd8; --ok:#7ad06b;
+  --acc:var(--t);
+  --head:"Oxanium","Rajdhani","Segoe UI",sans-serif; --body:"Rajdhani","Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--txt);font:600 18px/1.45 var(--body);letter-spacing:.2px;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px),radial-gradient(ellipse at 20% 0,#1a2738 0,transparent 60%);
+  background-size:48px 48px,48px 48px,100% 100%;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 1px,transparent 1px 3px);opacity:.35;z-index:50}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.cut{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;background:#080b10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;transition:opacity .6s,visibility .6s}
+#intro.off{opacity:0;visibility:hidden}
+#intro h1{font:800 clamp(34px,8vw,76px)/1 var(--head);letter-spacing:2px;color:var(--acc)}
+#intro small{color:var(--dim);font-size:16px}
+.load{width:min(460px,86vw);height:8px;background:#18212c}
+.load i{display:block;height:100%;width:0;background:var(--acc);box-shadow:0 0 14px var(--acc)}
+#enter{padding:12px 34px;font:700 20px var(--head);background:var(--acc);color:#10141a;display:none;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(232,164,55,.18)}}
+
+/* top bar */
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:10px 22px;background:rgba(10,14,20,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.logo{font:800 22px var(--head);color:var(--acc);white-space:nowrap}
+nav{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}
+nav button{padding:10px 18px;font:700 18px var(--head);color:var(--dim);border-bottom:3px solid transparent;white-space:nowrap;transition:color .15s}
+nav button:hover{color:var(--txt)}
+nav button.on{color:var(--txt);border-color:var(--acc);background:linear-gradient(0deg,rgba(232,164,55,.14),transparent)}
+nav b{color:var(--acc);margin-right:6px;font-weight:700}
+.snd{display:flex;align-items:center;gap:10px}
+#mute{width:40px;height:40px;border:1px solid var(--line);background:var(--panel);font-size:18px}
+#mute:hover{border-color:var(--acc)}
+#vol{width:90px;accent-color:var(--acc)}
+
+/* layout */
+main{max-width:1080px;margin:0 auto;padding:28px 20px 70px}
+section{display:none}
+section.on{display:block;animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateX(-10px)}}
+.grid{display:grid;grid-template-columns:320px 1fr;gap:20px}
+.panel{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);padding:20px}
+.panel+.panel{margin-top:20px}
+h2{font:800 26px var(--head);margin-bottom:14px}
+h3{font:700 14px var(--head);color:var(--dim);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+
+/* player card */
+.card{text-align:center;border-left-color:var(--ct)}
+.ava{position:relative;width:200px;height:200px;margin:0 auto 14px;background:var(--panel2);border:2px solid var(--ct);display:grid;place-items:center;font:800 70px var(--head);color:var(--ct);overflow:hidden}
+.ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .nm{font:800 28px/1.1 var(--head)}
+.card .nick{color:var(--ct);font:700 20px var(--head);margin:4px 0 12px}
+.rank{display:inline-block;padding:4px 14px;background:var(--panel2);border:1px solid var(--line);color:var(--acc);font:700 16px var(--head)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.stats div{background:var(--panel2);padding:10px 4px}
+.stats b{display:block;font:800 26px var(--head);color:var(--ok)}
+.stats span{font-size:14px;color:var(--dim)}
+
+/* tables & chips */
+table{width:100%;border-collapse:collapse}
+td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{width:38%;color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:4px 12px;background:var(--panel2);border:1px solid var(--line);font-size:16px}
+.radio{margin-top:20px;padding:14px 18px;background:rgba(111,159,216,.08);border-left:3px solid var(--ct)}
+.radio em{display:block;color:var(--ct);font:700 13px var(--head);letter-spacing:2px;font-style:normal;margin-bottom:4px}
+.about{color:#c3cfdc;max-width:70ch}
+
+/* skills */
+.sk{display:grid;grid-template-columns:160px 1fr 52px;align-items:center;gap:14px;padding:9px 0}
+.bar{height:12px;background:#0e141c;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:var(--w);background:repeating-linear-gradient(90deg,var(--acc) 0 8px,transparent 8px 10px);animation:fill .9s ease-out}
+@keyframes fill{from{width:0}}
+.sk b{font:800 20px var(--head);text-align:right;color:var(--acc)}
+
+/* history rows */
+.row{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row .yr{font:700 18px var(--head);color:var(--acc)}
+.row h4{font:700 21px var(--head)}
+.row .pl{color:var(--ct)}
+.row p{color:var(--dim);margin-top:4px;font-weight:500}
+
+/* contact */
+.ct{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.ct a{display:block;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--ct);transition:transform .15s,border-color .15s}
+.ct a:hover{transform:translateY(-3px);border-color:var(--acc)}
+.ct small{display:block;color:var(--dim);font:700 13px var(--head);letter-spacing:2px;text-transform:uppercase}
+.ct span{font:700 20px var(--head);word-break:break-all}
+
+footer{text-align:center;color:var(--dim);font-size:15px;padding:0 20px 30px}
+.hint{color:var(--dim);font-size:14px;margin-top:6px}
+
+@media(max-width:820px){
+  .grid{grid-template-columns:1fr}
+  header{flex-wrap:wrap;padding:10px 12px}
+  nav{order:3;flex-basis:100%}
+  nav button{padding:8px 12px;font-size:16px}
+  .sk{grid-template-columns:110px 1fr 44px}
+  .row{grid-template-columns:1fr;gap:4px}
+  #vol{width:70px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <small id="map">LOADING MAP</small>
+  <h1 id="introName">BIODATA</h1>
+  <div class="load"><i id="lbar"></i></div>
+  <small id="lpct">0%</small>
+  <button id="enter" class="cut">KLIK UNTUK MASUK</button>
+  <small id="audHint">Website ini memakai backsound. Aktifkan suara perangkat Anda.</small>
+</div>
+
+<header>
+  <div class="logo" id="logo"></div>
+  <nav id="nav" aria-label="Menu"></nav>
+  <div class="snd">
+    <button id="mute" aria-label="Nyalakan atau matikan musik" title="Musik (M)">🔊</button>
+    <input id="vol" type="range" min="0" max="100" aria-label="Volume">
+  </div>
+</header>
+
+<main id="main"></main>
+<footer id="foot"></footer>
+<audio id="bgm" loop preload="auto"></audio>
+
+<script>
+/* ==========================================================
+   EDIT DI SINI SAJA — semua isi biodata ada di objek CONFIG
+   ========================================================== */
+const CONFIG = {
+  audio: "audio/backsound.mp3",   // letakkan file musik Anda di folder audio/
+  volume: 40,                      // volume awal 0–100
+  foto: "foto.jpg",                // letakkan foto Anda di folder yang sama dengan index.html
+  mapName: "de_biodata",           // teks pada layar loading
+
+  nama: "Bilal Al-Ghifari",
+  nickname: "Bilal",
+  rank: "Mahasiswa Semester 1",    // tampil seperti rank di CS2
+  stats: [
+    { label: "IPK", value: "N/A" },
+    { label: "SEMESTER", value: "1" },
+    { label: "PROYEK", value: "2" }
+  ],
+  mataKuliah: "PTI — Mr. Arry",   // dipakai di footer
+
+  tentang: "Idk.",
+  quote: "Because Bread Taste Better Than Key.",
+
+  data: [   // tabel data diri (tambah/hapus baris sesuka Anda)
+    ["Nama lengkap", "Bilal Al-Ghifari"],
+    ["NIM", "2603015028"],
+    ["Tempat, tanggal lahir", "Jakarta, 10 Februari 2006"],
+    ["Jenis kelamin", "Laki-laki"],
+    ["Agama", "Islam"],
+    ["Program studi", "Teknik Informatika"],
+    ["Kampus", "FTII Uhamka"],
+    ["Alamat", "Pasar Rebo, Jakarta, Indonesia"]
+  ],
+  hobi: ["Gaming", "Gambar", "Desain", "Coding"],
+
+  pendidikan: [
+    { periode: "2026 – sekarang", judul: "S1 Teknik Informatika", tempat: "FTII Uhamka", deskripsi: "Fokus pada pengembangan web dan basis data." },
+    { periode: "2021 – 2025", judul: "Madrasah Aliyah", tempat: "Pesantren Islam Hidayatunnajah Bekasi", deskripsi: "Aktif di ekstrakurikuler komputer." },
+    { periode: "2019 – 2021", judul: "SMP", tempat: "SMP Islam Riyadhusshalihin", deskripsi: "" }
+  ],
+
+  skill: [   // level 0–100
+    { nama: "HTML & CSS", level: 60 },
+    { nama: "JavaScript", level: 60 },
+    { nama: "Python", level: 60 },
+    { nama: "Desain Grafis", level: 60 },
+    { nama: "Kerja Tim", level: 90 }
+  ],
+
+  pengalaman: [
+    { periode: "2024-2025", judul: "Ketua Bidang Kesehatan Organisasi Santri ", tempat: "Pesantren Islam Hidayatunnajah Bekasi", deskripsi: "Membantu & Mengelola Bagian Kesehatan Pesantren." },
+    { periode: "2025", judul: "Guru SD", tempat: "SDIT-MTs AL-Amanah Islamic School", deskripsi: "Mengajar Shiroh & Tahfidz Tahsin Tajwid." },
+    { periode: "2025-2026", judul: "Guru Tahfidz, Piket, & Anggota Divisi Media", tempat: "SD-SMP Islam Riyadhusshalihin Bekasi", deskripsi: "Memimpin Halaqah siswa, menggantikan guru yg berhalangan, & Mengelola konten dan dokumentasi kegiatan." }
+  ],
+  prestasi: [
+    { periode: "N/A", judul: "-", tempat: "-", deskripsi: "-" }
+  ],
+
+  kontak: [  // link boleh dikosongkan dengan menghapus barisnya
+    { label: "Email", teks: "email@contoh.com", url: "mailto:intercomghifari@gmail.com" },
+    { label: "WhatsApp", teks: "0812-3456-7890", url: "https://wa.me/6289527030937" },
+    { label: "Instagram", teks: "@usernameanda", url: "https://instagram.com/usernameanda" },
+    { label: "-", teks: "-", url: "-" },
+  ]
+};
+/* ============================ selesai ============================ */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const C = CONFIG;
+const initials = C.nama.split(/\s+/).slice(0,2).map(w => w[0]).join("").toUpperCase();
+
+const history = list => list.map(r => `
+  <div class="row"><div class="yr">${esc(r.periode)}</div>
+  <div><h4>${esc(r.judul)}</h4><div class="pl">${esc(r.tempat)}</div>${r.deskripsi ? `<p>${esc(r.deskripsi)}</p>` : ""}</div></div>`).join("");
+
+const TABS = [
+  ["profil", "PROFIL", `
+    <div class="grid">
+      <aside class="panel card cut">
+        <div class="ava">${esc(initials)}<img src="${esc(C.foto)}" alt="Foto ${esc(C.nama)}" onerror="this.remove()"></div>
+        <div class="nm">${esc(C.nama)}</div>
+        <div class="nick">${esc(C.nickname)}</div>
+        <span class="rank">${esc(C.rank)}</span>
+        <div class="stats">${C.stats.map(s => `<div><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("")}</div>
+      </aside>
+      <div>
+        <div class="panel cut"><h2>Tentang saya</h2><p class="about">${esc(C.tentang)}</p>
+          <div class="radio"><em>RADIO</em>${esc(C.quote)}</div></div>
+        <div class="panel cut"><h3>Data diri</h3><table>${C.data.map(d => `<tr><td>${esc(d[0])}</td><td>${esc(d[1])}</td></tr>`).join("")}</table></div>
+        <div class="panel cut"><h3>Hobi</h3><div class="chips">${C.hobi.map(h => `<span>${esc(h)}</span>`).join("")}</div></div>
+      </div>
+    </div>`],
+  ["pendidikan", "PENDIDIKAN", `<div class="panel cut"><h2>Riwayat pendidikan</h2>${history(C.pendidikan)}</div>`],
+  ["skill", "SKILL", `<div class="panel cut"><h2>Kemampuan</h2>${C.skill.map(s => `
+    <div class="sk"><span>${esc(s.nama)}</span><div class="bar"><i style="--w:${+s.level}%"></i></div><b>${+s.level}</b></div>`).join("")}</div>`],
+  ["pengalaman", "PENGALAMAN", `<div class="panel cut"><h2>Pengalaman</h2>${history(C.pengalaman)}</div>
+    <div class="panel cut"><h2>Prestasi</h2>${history(C.prestasi)}</div>`],
+  ["kontak", "KONTAK", `<div class="panel cut"><h2>Hubungi saya</h2><div class="ct">${C.kontak.map(k => `
+    <a href="${esc(k.url)}" target="_blank" rel="noopener"><small>${esc(k.label)}</small><span>${esc(k.teks)}</span></a>`).join("")}</div></div>`]
+];
+
+/* render */
+document.title = "Biodata " + C.nama;
+$("#logo").textContent = C.nickname;
+$("#introName").textContent = C.nickname.toUpperCase();
+$("#map").textContent = "LOADING MAP — " + C.mapName;
+$("#foot").textContent = "© " + new Date().getFullYear() + " " + C.nama + " · " + C.mataKuliah;
+$("#main").innerHTML = TABS.map(t => `<section id="s-${t[0]}">${t[2]}</section>`).join("");
+$("#nav").innerHTML = TABS.map((t, i) => `<button data-t="${t[0]}"><b>${i + 1}</b>${t[1]}</button>`).join("");
+
+/* klik suara kecil ala menu game */
+let ac;
+function tick(f = 760) {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = "square"; o.frequency.value = f; g.gain.value = .03;
+    o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + .045);
+  } catch (e) {}
+}
+function show(id) {
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === "s-" + id));
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.t === id));
+  scrollTo({ top: 0 });
+}
+$("#nav").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { tick(); show(b.dataset.t); } });
+show("profil");
+
+/* audio */
+const bgm = $("#bgm"), vol = $("#vol"), mute = $("#mute");
+bgm.src = C.audio; bgm.volume = C.volume / 100; vol.value = C.volume;
+let on = true;
+function sync() { mute.textContent = (!on || bgm.volume === 0) ? "🔇" : "🔊"; }
+mute.onclick = () => { on = !on; on ? bgm.play().catch(() => {}) : bgm.pause(); sync(); tick(); };
+vol.oninput = () => { bgm.volume = vol.value / 100; sync(); };
+bgm.addEventListener("error", () => { $("#audHint").textContent = "File audio tidak ditemukan: " + C.audio; });
+addEventListener("keydown", e => {
+  if ($("#intro").classList.contains("off") === false) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= TABS.length) { tick(); show(TABS[n - 1][0]); }
+  if (e.key.toLowerCase() === "m") mute.click();
+});
+
+/* layar loading */
+let p = 0;
+const iv = setInterval(() => {
+  p = Math.min(100, p + 3 + Math.random() * 7);
+  $("#lbar").style.width = p + "%"; $("#lpct").textContent = Math.floor(p) + "%";
+  if (p >= 100) { clearInterval(iv); $("#enter").style.display = "block"; $("#enter").focus(); }
+}, 90);
+function enter() {
+  if (p < 100 || $("#intro").classList.contains("off")) return;
+  tick(980);
+  $("#intro").classList.add("off");
+  bgm.play().catch(() => {});
+}
+$("#enter").onclick = enter;
+addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") enter(); });
+</script>
+</body>
+</html>
